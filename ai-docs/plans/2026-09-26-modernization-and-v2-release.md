@@ -116,7 +116,7 @@ export {formatJsonFiles};
 ## Phases
 
 ### Phase 0: survey and baseline (2026-09-26, no package code changed)
-- [x] Cloned to `D:\m4bwa\Claude\Projects\Ai\format-json-files`; survey output in the survey note
+- [x] Cloned; survey output in the survey note
 - [x] Old build and tests run as they are: snyk login, xo crash, ava 5 passed, nyc 0 percent
 - [x] Golden capture from the published 1.0.6 committed under `test/golden/` with its script, fixtures and codec (commit 7107861: these files stay as they are from here on)
 - [x] everlast registered (mode repo, sync push); AGENTS.md, CLAUDE.md (the AGENTS.md import line), Copilot pointer

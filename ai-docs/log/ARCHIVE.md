@@ -70,7 +70,7 @@ Append-only. One line per operation: `## [YYYY-MM-DD] op | title` where op is on
 - Issue #1 answered (sortKeys in 2.0.0, release link) and closed.
 
 ## [2026-09-29] add | GitHub wiki for 2.0.0 written (committed, not pushed)
-- wikiwright 0.5.0: preflight `placeholder`; 10 pages plus sidebar and footer committed in D:\m4bwa\Claude\Projects\Ai\format-json-files.wiki as c9f5fe5, not pushed. Note: notes/2026-09-29-github-wiki.md, with the verification script, the file-tree kit, the Linux runner and four masked outputs beside it.
+- wikiwright 0.5.0: preflight `placeholder`; 10 pages plus sidebar and footer committed in ..\format-json-files.wiki as c9f5fe5, not pushed. Note: notes/2026-09-29-github-wiki.md, with the verification script, the file-tree kit, the Linux runner and four masked outputs beside it.
 - Verified on scratch trees only: Windows and Linux (WSL), Node 24.18.0 and 20.20.2; pnpm, Yarn 4, Bun, Deno, PowerShell on Windows. check 0 errors; outputs 114 checked, 0 missing; tells 0 strong.
 - Golden replay: 1.0.6 today identical to 1.0.6.json in every view (Windows, Node 24); 2.0.0 differs only where the CHANGELOG says.
 - npm test on this clone: 145 tests, 141 pass, 4 skipped, 0 fail.

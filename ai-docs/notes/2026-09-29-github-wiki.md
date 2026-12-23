@@ -20,15 +20,15 @@ Pages: Home, Getting-Started, API-Reference, How-Files-Are-Formatted (the behavi
 
 ## Where the pages are
 
-`D:\m4bwa\Claude\Projects\Ai\format-json-files.wiki` (a sibling of this clone, outside this repository), branch `master`, remote `origin` = `https://github.com/m4bwav/format-json-files.wiki.git`. Plain markdown links between pages (`[Recipes](Recipes)`), no wikilinks, LF line endings.
+`..\format-json-files.wiki` (a sibling of this clone, outside this repository), branch `master`, remote `origin` = `https://github.com/m4bwav/format-json-files.wiki.git`. Plain markdown links between pages (`[Recipes](Recipes)`), no wikilinks, LF line endings.
 
 ## How it was published
 
-Preflight on 2026-09-29: state `placeholder` (Mark had saved the first page; one commit, `Home.md`). The pages were committed on top of the placeholder in the working copy (`c9f5fe5`, one commit ahead of `origin/master`) and **not pushed**, as asked. To publish: `git -C D:\m4bwa\Claude\Projects\Ai\format-json-files.wiki push` (a plain fast-forward), then `python <wikiwright>/scripts/wikiwright.py live m4bwav/format-json-files D:\m4bwa\Claude\Projects\Ai\format-json-files.wiki`. The live check has not run.
+Preflight on 2026-09-29: state `placeholder` (the owner had saved the first page; one commit, `Home.md`). The pages were committed on top of the placeholder in the working copy (`c9f5fe5`, one commit ahead of `origin/master`) and **not pushed**, as asked. To publish: `git -C ..\format-json-files.wiki push` (a plain fast-forward), then `python <wikiwright>/scripts/wikiwright.py live m4bwav/format-json-files ..\format-json-files.wiki`. The live check has not run.
 
 ## Updating the wiki later
 
-1. `git -C D:\m4bwa\Claude\Projects\Ai\format-json-files.wiki pull --ff-only`, then edit the pages. Page names are the file names with hyphens; links are `[Text](Page-Name)`.
+1. `git -C ..\format-json-files.wiki pull --ff-only`, then edit the pages. Page names are the file names with hyphens; links are `[Text](Page-Name)`.
 2. Re-verify in a scratch folder outside the repository: copy `2026-09-29-wiki-verify.mjs` as `wiki-verify.mjs`, `2026-09-29-file-tree.mjs` as `file-tree.mjs` and `2026-09-29-linux-run.sh` as `linux-run.sh`; `npm init -y` and `npm install format-json-files@<new> typescript@6` there (run `npm init` with the folder as the working directory: `npm init -y --prefix <dir>` wrote `package.json` in the current folder instead). Bump `VERSION` in the script. Windows run: `BASH=<Git Bash's bash.exe> RT=<folder where npm install deno bun ran> GOLDEN=<clone>/test/golden OLD=<folder with format-json-files@1.0.6> OLDEST_NODE=20 node wiki-verify.mjs > wiki-verify.out.txt`. Linux run: `wsl -e env R=<scratch folder as /mnt/...> CLONE=<clone as /mnt/...> sh linux-run.sh > wiki-verify.linux.out.txt` (it needs `node-linux-x64@24` and `@20` and `npm@11` unpacked from `npm pack`, see the script's header).
 3. `python <wikiwright>/scripts/wikiwright.py diffout 2026-09-29-wiki-verify.linux.out.txt <new linux output>` (and the same for the Windows and both Node 20 outputs): every difference is a page to fix. `diffout ... --save <file>` masks ports and local paths.
 4. `wikiwright.py outputs <wiki dir> <the four new outputs> --address ''`, `wikiwright.py check <wiki dir> --version <new>`, and everwrite's `tells.py`.
